@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # MicroDuck BoBo 舵机 Hub 板
 
 > 舵机总线合并与电源优化板

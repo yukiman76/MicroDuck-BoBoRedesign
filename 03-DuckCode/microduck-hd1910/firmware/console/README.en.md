@@ -20,6 +20,8 @@ A Chinese-language console for a real robot duck: view pose and device feedback,
 | System maintenance | Inspect ZERO status, change volume, install bundled firmware, reboot, or shut down. |
 | Recording and replay | Export observations and review debugging sessions in joint curves and the 3 D view. |
 
+**BoBo voice calls use gamepad R3 or the menu button.** The top-bar **Debug / Run** buttons only switch between commissioning and motion, and **LT / RT** are the preset quacks. Once `[bobo]` is configured, **R3 / Guide** on a physical gamepad, or **R3 · 对话 (Talk) / the centre menu button** on the web gamepad, connects, interrupts or hangs up a call (→ `robot.voice`).
+
 V167's firmware includes **10 movement models: 6 regular and 4 roller models**. The [detailed guide](USER-GUIDE.en.md) owns the button mappings, mode changes, action conditions, and deployment parameters.
 
 ## Download and start

@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # MicroDuck 手机中控 · console-apk
 
 把桌面中控 [`firmware/console`](../firmware/console) 打进 Android APK：本机跑 Python 中控（8090），WebView 打开管理页；另提供蓝牙 HID 手柄页，伪装成 GameSir-Nova 2 Lite 给鸭子配对。

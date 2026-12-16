@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # MicroDuck BoBo HAT 驱动板
 
 > Radxa ZERO 3W 扩展板 — 舵机驱动与电源管理
@@ -12,7 +14,7 @@
 
 | 文件 | 说明 |
 |------|------|
-| `ProPrj_HAT_REVA_SCH_2026-10-15.epro2` | HAT 驱动板 Rev.A 原理图，嘉立创 EDA 专业版工程文件（最新） |
+| `Microduck-kissqy-HAT_REVA_SCH_2026-10-15.epro2` | HAT 驱动板 Rev.A 原理图，嘉立创 EDA 专业版工程文件（最新） |
 
 ## 打开方式
 
@@ -20,7 +22,7 @@
 
 1. 下载安装 [嘉立创 EDA 专业版](https://lceda.cn/page/download)
 2. 打开软件，选择 **文件 → 打开工程**
-3. 选择 `ProPrj_HAT_REVA_SCH_2026-10-15.epro2` 文件即可打开
+3. 选择 `Microduck-kissqy-HAT_REVA_SCH_2026-10-15.epro2` 文件即可打开
 
 > **注意：** 该文件为 `.epro2` 格式，需要使用嘉立创 EDA **专业版**（Pro）打开，标准版（Std）无法兼容。
 
