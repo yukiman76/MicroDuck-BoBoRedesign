@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # MicroDuck BoBo IMU Module
 
 > 六轴 IMU 模块 — 模拟为 Dynamixel 2.0 设备
@@ -13,7 +15,7 @@
 | 文件/目录 | 说明 |
 |------|------|
 | `MicroDuck-BoBo-IMU-2026-09-22.epro2` | IMU 模块初始版本，嘉立创 EDA 专业版工程文件 |
-| `MicroDuck-BoBo-imu_to_dxl-2026-10-15.epro2` | IMU 转 Dynamixel 接口版本（最新），嘉立创 EDA 专业版工程文件 |
+| `MicroDuck-kissqy-imu_to_dxl-2026-10-15.epro2` | IMU 转 Dynamixel 接口版本（最新），嘉立创 EDA 专业版工程文件 |
 | `firmware/` | IMU 模块固件目录，含可直接烧录的 `.bin` 文件及完整固件包 |
 
 ### 固件文件

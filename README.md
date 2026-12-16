@@ -37,6 +37,7 @@
 - **手机。** APK 的「网上」页用 UDP 把官方手柄状态发给鸭子上的 `netpadd`，和蓝牙盖世小鸡页互斥。对话键仍发 R3。鸭子上还可以跑 `firmware/console/mobile_web.py`，手机浏览器打开 `http://鸭子IP:8091/`。这一页的 AI 标签还没有接上语音服务。
 - **香橙派 Zero 3W（A733）。** 舵机总线仍是 UART0 `/dev/ttyS0`、1 Mbps。安装脚本按设备树选择这块板，开机把 APB 串口时钟收到 160 MHz，再把 `baud_base` 设成 10000000。不要套用 Zero 2W 的 `apb2-300m`。声卡设备树有改动，或蓝牙没有控制器时，脚本会重启整机；没有控制器时不要 `systemctl restart bluetooth`。
 - **Windows 上看舵机有没有回应。** 运行 `03-DuckCode/microduck-hd1910/firmware/tools/feetech_bus_scan.py`。它通过 USB 舵机板询问编号 0–253，结果留在窗口里，不会转动舵机。鸭子本机对应的是 `firmware/tools/bus_monitor.py --scan`，跑之前先停 `robotd`。
+- **英文说明。** 两套外壳、IMU、HAT、Hub 和手机中控目录各有一份 `README.en.md`，与中文 `README.md` 并排（XL330 外壳目录原先没有说明，这次中英文一起补上），两份顶部互相链接。
 - **外壳。** 脸换成 IMX219 摄像头版本 `脸-IMX219.stl`。躯体增加香蕉形 PCB 锁扣，电池背板加强到能装 1.6 mm Hub。HD-1910 的老版 STL 和仓库根上的 `0位支架.stp` 已从仓库移除。
 
 ## 项目目标
@@ -67,7 +68,7 @@ MicroDuck-BoBoRedesign/
 
 | 目录 | 放什么 | 建议先看 |
 |------|--------|----------|
-| `01-3DPrint` | 两套外壳 STL：`01-XL330-M288-T/`（原版舵机）、`02-HD-1910-C001/`（飞特舵机） | `01-3DPrint/02-HD-1910-C001/README.md` |
+| `01-3DPrint` | 两套外壳 STL：`01-XL330-M288-T/`（原版舵机）、`02-HD-1910-C001/`（飞特舵机） | `01-3DPrint/01-XL330-M288-T/README.md`、`01-3DPrint/02-HD-1910-C001/README.md` |
 | `02-PCB` | `01-IMU/`（IMU 板工程与固件）、`02-HAT/`（HAT 驱动板工程）、`03-HUB/`（舵机 Hub 电源优化板 v2） | `02-PCB/01-IMU/README.md`、`02-PCB/02-HAT/README.md`、`02-PCB/03-HUB/README.md` |
 | `03-DuckCode` | `microduck-hd1910/`：Rust 固件、Python 中控、`console-apk/` 手机中控 | `03-DuckCode/microduck-hd1910/README.md`、`firmware/R18-使用方法.md` |
 | `04-TrainCode` | `training-console/`：Python 训练中控（含竖叉 splits 等任务） | `04-TrainCode/training-console/README.md` |

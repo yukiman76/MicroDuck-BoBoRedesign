@@ -37,6 +37,7 @@ The shell models, HAT driver board, IMU module, and firmware versions come from 
 - **Phone.** The APK “Network” page sends official gamepad state to `netpadd` on the duck over UDP. It does not run at the same time as the Bluetooth GameSir page. The talk button still sends R3. The duck can also run `firmware/console/mobile_web.py`; a phone browser opens `http://<duck-ip>:8091/`. The AI tab on that page is not connected to the voice service yet.
 - **Orange Pi Zero 3W (A733).** The servo bus is still UART0 `/dev/ttyS0` at 1 Mbps. The install script selects this board from the device tree, sets the APB UART clock to 160 MHz at boot, then sets `baud_base` to 10000000. Do not reuse the Zero 2W `apb2-300m` overlay. If the sound-card device tree changes, or Bluetooth has no controller, the script reboots the board. Do not `systemctl restart bluetooth` when the controller is missing.
 - **Seeing which servos answer on Windows.** Run `03-DuckCode/microduck-hd1910/firmware/tools/feetech_bus_scan.py`. It asks IDs 0–253 through the USB servo board and leaves the result in a window. It does not move a servo. On the duck itself, use `firmware/tools/bus_monitor.py --scan` after stopping `robotd`.
+- **English READMEs.** The two shell folders and the IMU, HAT, Hub and phone-console folders each have a `README.en.md` next to the Chinese `README.md`, linked from the top of both.
 - **Shell.** The face is now the IMX219 camera version, `脸-IMX219.stl`. The body set adds a banana-shaped PCB latch and a battery back plate for a 1.6 mm Hub. The older HD-1910 STL set and the repo-root `0位支架.stp` are no longer in the repository.
 
 ## Goals
@@ -67,9 +68,9 @@ MicroDuck-BoBoRedesign/
 
 | Directory | Contents | Start here |
 |-----------|----------|------------|
-| `01-3DPrint` | Two shell sets: `01-XL330-M288-T/` (original servo) and `02-HD-1910-C001/` (Feetech servo) | `01-3DPrint/02-HD-1910-C001/README.md` |
-| `02-PCB` | `01-IMU/` (IMU board project and firmware), `02-HAT/` (HAT driver board project), `03-HUB/` (servo Hub power board v2) | `02-PCB/01-IMU/README.md`, `02-PCB/02-HAT/README.md`, `02-PCB/03-HUB/README.md` |
-| `03-DuckCode` | `microduck-hd1910/`: Rust robot firmware, Python robot console, licenses | `03-DuckCode/microduck-hd1910/README.en.md` |
+| `01-3DPrint` | Two shell sets: `01-XL330-M288-T/` (original servo) and `02-HD-1910-C001/` (Feetech servo) | `01-3DPrint/01-XL330-M288-T/README.en.md`, `01-3DPrint/02-HD-1910-C001/README.en.md` |
+| `02-PCB` | `01-IMU/` (IMU board project and firmware), `02-HAT/` (HAT driver board project), `03-HUB/` (servo Hub power board v2) | `02-PCB/01-IMU/README.en.md`, `02-PCB/02-HAT/README.en.md`, `02-PCB/03-HUB/README.en.md` |
+| `03-DuckCode` | `microduck-hd1910/`: Rust robot firmware, Python robot console, `console-apk/` phone console | `03-DuckCode/microduck-hd1910/README.en.md` |
 | `04-TrainCode` | `training-console/`: Python training console (R1.5.27) | `04-TrainCode/training-console/README.en.md` |
 | `05-BOM` | Purchase list, separate tool list, `01-主板资料整理/`, `02-飞特舵机/` | `05-BOM/MicroDuck购买清单.md`, `05-BOM/BoBoDuck 套件需要自行购买的工具清单.docx` |
 | `06-tools` | `02-feite/`: Feetech tool, CH340 driver, HD-1910 manual; `01-XL330-M288-T/` is empty | `06-tools/02-feite/` |
@@ -97,7 +98,7 @@ Both subdirectories are **LCEDA Pro (嘉立创 EDA 专业版)** `.epro2` project
   - `firmware/imu_to_feetech_ReVA_FT6_SYNC15_UART_IRQ_v1.bin`: flashable IMU firmware;
   - `firmware/Microduck-Robotd-FT6-R17.tar.gz`: full firmware package.
 - **`02-HAT/`** — Radxa ZERO 3W HAT (Rev.A schematic: `Microduck-kissqy-HAT_REVA_SCH_2026-10-15.epro2`). Provides servo bus driving (up to 15 servos), power distribution, and an IMU interface; plugs directly onto the ZERO 3W 40-pin header.
-- **`03-HUB/`** — Servo Hub power board v2 ([`MicroDuck-Hub-v2-20261202.epro2`](02-PCB/03-HUB/MicroDuck-Hub-v2-20261202.epro2), 2026-12-02). It merges four servo buses into one connection to the HAT and adds bulk capacitance so a servo-current dip does not reboot the duck. See [`03-HUB/README.md`](02-PCB/03-HUB/README.md).
+- **`03-HUB/`** — Servo Hub power board v2 ([`MicroDuck-Hub-v2-20261202.epro2`](02-PCB/03-HUB/MicroDuck-Hub-v2-20261202.epro2), 2026-12-02). It merges four servo buses into one connection to the HAT and adds bulk capacitance so a servo-current dip does not reboot the duck. See [`03-HUB/README.en.md`](02-PCB/03-HUB/README.en.md).
 
 > Note: the project filenames listed in the two subdirectory READMEs differ slightly from the actual files; use the files present in the directory.
 
@@ -107,7 +108,9 @@ Currently contains a single subproject, **`microduck-hd1910/`**: a Feetech HD191
 
 | Part | Contents | Entry point |
 |------|----------|-------------|
-| `firmware/` | Rust workspace with `robotd` (control loop), `robotctl`, `padd`, `console`, `configd`, `btd`, `policies`, `kinematics`, `odometry`, `tof`, plus `Cargo.toml` and `rust-toolchain.toml` | `firmware/console/start.cmd` / `start.command` |
+| `firmware/` | Rust workspace: `robotd`, `bobo` (voice), `padd`, `netpadd` (UDP gamepad), `console`, `configd`, `btd`, `mediad`, `tofd`, `updaterd` and others | `firmware/console/start.cmd` / `start.command` |
+| `firmware/bobo/` | BoBo voice client: OTA / WebSocket, head expressions while speaking, STT keywords → preset or model actions | “BoBo 语音” (BoBo voice) panel in the console; `[bobo]` lives in `/etc/robot/robotd.toml` |
+| `console-apk/` | Flutter phone console: the desktop console embedded, a Bluetooth HID gamepad (GameSir-Nova 2 Lite), and the “Network” UDP gamepad | [`console-apk/README.en.md`](03-DuckCode/microduck-hd1910/console-apk/README.en.md) |
 | `tools/` | Local build script | `tools/build-firmware.sh` |
 | `LICENSES/` | `Apache-2.0.txt`, `Personal-NonCommercial.txt` | — |
 
@@ -118,12 +121,21 @@ Key files:
 - Bundled policies: `firmware/policies/` (`stand`, `walk`, `sitstand`, `kick_left`, `roulade`, `ground_pick`);
 - Update payloads: `firmware/console/updates/` (same IMU firmware name and size as in `02-PCB/01-IMU/firmware/`).
 
+**BoBo voice (recent focus):**
+
+- R3 or the menu button (and R3 on the web gamepad) starts and ends a call. Two beeps confirm that the call connected.
+- While speaking, the head makes sparse movements chosen from `llm.emotion`. The console sets their amplitude (0–200%, with a hard limit of ±0.18 rad per axis).
+- The keyword table is edited in the console and reloaded live into `/var/lib/robot/bobo-keywords.json`; `robotd` does not restart.
+- Orange Pi audio goes through the AIC3104 and duckmix. The sound card is restored when a call ends, so the LT / RT quacks keep working.
+- The `systemctl` and `amixer` calls made when a call starts or ends now run on a blocking thread pool with a 10-second limit, so they no longer hold up `/run/robotd.sock`. Before this, a slow duckmix start or stop made `padd` time out after 3 seconds and exit, and every gamepad button stopped responding after R3 was pressed.
+- Speaker output is **temporarily** set to 80% (DAC `PCM Playback Volume = 123/127`, about −4 dB), applied before a call starts and after it ends. The boot sound and the quacks outside a call are still set to full volume by `aic3104-init.sh`. To restore the original volume, change `OPI_PLAYBACK_VOLUME` in `firmware/bobo/src/audio.rs` back to `"127,127"`.
+
 **BoBoMaker image and console packages:**
 
 - System image: Baidu Pan “[Microduck-BoBoR18-20261202-v2.xz](https://pan.baidu.com/s/1wVs9DvYbNtQNYwfujdzZhg?pwd=8arm)”, extraction code `8arm`. After downloading, decompress it and use Win32 Disk Imager to write the `img` to a TF card of at least 29.1 GB. The image was made from an approximately 32 GB card. A 64 GB or larger card can be used; writing occupies only the first 29.1 GB, and the extra space is not expanded to fill the card.
 - Robot console: [`firmware/Microduck-BoBoMaker-Console.zip`](03-DuckCode/microduck-hd1910/firmware/Microduck-BoBoMaker-Console.zip). Extract it and run `start.cmd` or `bash start.command`. The page is `http://127.0.0.1:8090`.
 - Training console: [`04-TrainCode/Microduck-Training-Studio.zip`](04-TrainCode/Microduck-Training-Studio.zip). Extract it and run `start-training.cmd` or `bash start-training.command`. The page is `http://127.0.0.1:8092`.
-- Source install notes remain in `firmware/R18-使用方法.md` and `firmware/R18-TF卡安装.md`.
+- Source install notes remain in `firmware/R18-使用方法.md` and `firmware/R18-TF卡安装.md`. `pack-R18.bat` / `pack-R18.sh` build `Microduck-R18.zip` locally (large files are not committed).
 
 > Version note: the console version is still R17 V167 (`CONSOLE_VERSION = '1.0.167'` in `firmware/console/release_identity.py`). R18 is the name of the board install pack, not a new console version. BoBoMaker is the published Zero 3W system image.
 
@@ -286,3 +298,15 @@ Feedback and build discussions:
 <p align="center">
   Maintained by the <a href="http://opc.bobomaker.com">BoBoMaker</a> community
 </p>
+
+## Author and Contact
+
+BoBoMaker, AI hardware developer
+
+- Xiaohongshu (小红书): BoBoMaker
+- WeChat Channels (视频号): BoBoMaker
+- Douyin (抖音): BoBoMaker
+
+Questions about choosing parts, assembly or debugging are welcome. Scan the code to add WeChat, and say what the problem is in the request so it is matched faster.
+
+![BoBoMaker WeChat QR code](assets/wechat.jpg)
